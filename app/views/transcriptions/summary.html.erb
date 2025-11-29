@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Transcription Summary</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
+  <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+    }
+    .container {
+      background: white;
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    }
+    h1 {
+      color: #667eea;
+      margin-top: 0;
+      font-size: 2em;
+    }
+    .section {
+      margin: 25px 0;
+      padding: 20px;
+      border-radius: 8px;
+      background: #f8f9fa;
+    }
+    .section h2 {
+      margin-top: 0;
+      color: #495057;
+      font-size: 1.3em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section h2::before {
+      content: '';
+      width: 4px;
+      height: 24px;
+      background: #667eea;
+      border-radius: 2px;
+    }
+    .transcription-text {
+      background: white;
+      padding: 20px;
+      border-radius: 6px;
+      border-left: 4px solid #667eea;
+      line-height: 1.6;
+      color: #212529;
+      font-size: 1.05em;
+    }
+    .summary-text {
+      background: white;
+      padding: 20px;
+      border-radius: 6px;
+      border-left: 4px solid #764ba2;
+      line-height: 1.6;
+      color: #212529;
+      font-size: 1.05em;
+      font-weight: 500;
+    }
+    .metadata {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .metadata-item {
+      background: #e9ecef;
+      padding: 10px 15px;
+      border-radius: 6px;
+      font-size: 0.9em;
+    }
+    .metadata-item strong {
+      color: #495057;
+    }
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      background: #667eea;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: 500;
+      transition: all 0.3s;
+      margin-top: 20px;
+    }
+    .btn:hover {
+      background: #5568d3;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+    .copy-btn {
+      background: #10b981;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 0.9em;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-left: 10px;
+    }
+    .copy-btn:hover {
+      background: #059669;
+      transform: scale(1.05);
+    }
+    .copy-btn.copied {
+      background: #6366f1;
+    }
+    .error {
+      background: #fff5f5;
+      border-left: 4px solid #e53e3e;
+      padding: 20px;
+      border-radius: 6px;
+      color: #c53030;
+    }
+    .loading {
+      text-align: center;
+      padding: 40px;
+      color: #667eea;
+    }
+    .spinner {
+      border: 3px solid #f3f3f3;
+      border-top: 3px solid #667eea;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 20px;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📝 Transcription Summary</h1>
+    
+    <div id="content">
+      <div class="loading">
+        <div class="spinner"></div>
+        <p>Loading transcription...</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Get the transcription ID from the URL
+    const pathParts = window.location.pathname.split('/');
+    const transcriptionId = pathParts[pathParts.length - 1];
+
+    // Fetch the summary data
+    fetch(`/summary/${transcriptionId}`, {
+      headers: {
+        'Accept': 'application/json'
+      }
+    })
+    .then(response => {
+      if (!response.ok) {
+        throw new Error('Transcription not found');
+      }
+      return response.json();
+    })
+    .then(data => {
+      const contentDiv = document.getElementById('content');
+      
+      contentDiv.innerHTML = `
+        <div class="metadata">
+          <div class="metadata-item">
+            <strong>ID:</strong> ${data.id}
+          </div>
+          <div class="metadata-item">
+            <strong>Length:</strong> ${data.transcription.length} characters
+          </div>
+        </div>
+
+        <div class="section">
+          <h2>
+            Original Transcription
+            <button class="copy-btn" onclick="copyText('transcription', this)">📋 Copy</button>
+          </h2>
+          <div class="transcription-text" id="transcription">
+            ${data.transcription || '<em>No transcription available</em>'}
+          </div>
+        </div>
+
+        <div class="section">
+          <h2>
+            AI Summary
+            <button class="copy-btn" onclick="copyText('summary', this)">📋 Copy</button>
+          </h2>
+          <div class="summary-text" id="summary">
+            ${data.summary || '<em>No summary available</em>'}
+          </div>
+        </div>
+
+        <a href="/transcribe" class="btn">← Create New Transcription</a>
+      `;
+    })
+    .catch(error => {
+      const contentDiv = document.getElementById('content');
+      contentDiv.innerHTML = `
+        <div class="error">
+          <h2>❌ Error</h2>
+          <p>${error.message}</p>
+          <p>The transcription you're looking for may not exist or there was an error loading it.</p>
+        </div>
+        <a href="/transcribe" class="btn">← Go Back</a>
+      `;
+    });
+
+    // Copy to clipboard function
+    async function copyText(elementId, button) {
+      const element = document.getElementById(elementId);
+      const text = element.textContent.trim();
+      
+      try {
+        await navigator.clipboard.writeText(text);
+        
+        // Visual feedback
+        const originalText = button.textContent;
+        button.textContent = '✓ Copied!';
+        button.classList.add('copied');
+        
+        setTimeout(() => {
+          button.textContent = originalText;
+          button.classList.remove('copied');
+        }, 2000);
+      } catch (err) {
+        console.error('Failed to copy:', err);
+        alert('Failed to copy to clipboard');
+      }
+    }
+  </script>
+</body>
+</html>

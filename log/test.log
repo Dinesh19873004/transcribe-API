@@ -1,0 +1,274 @@
+[dotenv] Set [36mOPENAI_API_KEY[0m
+[dotenv] Loaded [33m.env[0m
+  [1m[35m (1.1ms)[0m  [1m[35mCREATE DATABASE "transcription_app_test" ENCODING = 'unicode'[0m
+  [1m[35m (157.6ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" character varying NOT NULL PRIMARY KEY)[0m
+  [1m[35m (9.6ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" character varying NOT NULL PRIMARY KEY, "value" character varying, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL)[0m
+  [1m[35m (1.3ms)[0m  [1m[34mSELECT pg_try_advisory_lock(1840699212448707135)[0m
+  [1m[36mActiveRecord::SchemaMigration Pluck (1.9ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Migrating to CreateTranscriptions (20251129030508)
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN[0m
+  [1m[35m (20.7ms)[0m  [1m[35mCREATE TABLE "transcriptions" ("id" bigserial primary key, "raw_text" text, "summary" text, "audio_filename" character varying, "status" character varying DEFAULT 'pending', "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL)[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.8ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ($1) RETURNING "version"[0m  [["version", "20251129030508"]]
+  [1m[36mTRANSACTION (0.5ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.5ms)[0m  [1m[34mSELECT "ar_internal_metadata".* FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = $1 LIMIT $2[0m  [["key", "environment"], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mActiveRecord::InternalMetadata Create (1.0ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ($1, $2, $3, $4) RETURNING "key"[0m  [["key", "environment"], ["value", "test"], ["created_at", "2025-11-29 08:45:40.326142"], ["updated_at", "2025-11-29 08:45:40.326142"]]
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT[0m
+  [1m[35m (0.3ms)[0m  [1m[34mSELECT pg_advisory_unlock(1840699212448707135)[0m
+  [1m[36mActiveRecord::SchemaMigration Pluck (1.6ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+[dotenv] Set [36mOPENAI_API_KEY[0m
+[dotenv] Loaded [33m.env[0m
+  [1m[36mActiveRecord::InternalMetadata Pluck (1.0ms)[0m  [1m[34mSELECT "ar_internal_metadata"."value" FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = $1 LIMIT $2[0m  [["key", "schema_sha1"], ["LIMIT", 1]]
+[dotenv] Loaded [33m.env[0m
+  [1m[36mActiveRecord::SchemaMigration Pluck (1.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mActiveRecord::InternalMetadata Pluck (0.6ms)[0m  [1m[34mSELECT "ar_internal_metadata"."value" FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = $1 LIMIT $2[0m  [["key", "environment"], ["LIMIT", 1]]
+  [1m[36mActiveRecord::SchemaMigration Pluck (0.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mActiveRecord::InternalMetadata Pluck (0.2ms)[0m  [1m[34mSELECT "ar_internal_metadata"."value" FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = $1 LIMIT $2[0m  [["key", "environment"], ["LIMIT", 1]]
+  [1m[36mActiveRecord::SchemaMigration Pluck (0.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mActiveRecord::InternalMetadata Pluck (0.2ms)[0m  [1m[34mSELECT "ar_internal_metadata"."value" FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = $1 LIMIT $2[0m  [["key", "environment"], ["LIMIT", 1]]
+  [1m[35m (63.0ms)[0m  [1m[35mDROP DATABASE IF EXISTS "transcription_app_test"[0m
+  [1m[35m (1286.0ms)[0m  [1m[35mCREATE DATABASE "transcription_app_test" ENCODING = 'unicode'[0m
+  [1m[35mSQL (1.1ms)[0m  [1m[35mCREATE EXTENSION IF NOT EXISTS "plpgsql"[0m
+  [1m[35m (0.2ms)[0m  [1m[35mDROP TABLE IF EXISTS "transcriptions" CASCADE[0m
+  [1m[35m (31.6ms)[0m  [1m[35mCREATE TABLE "transcriptions" ("id" bigserial primary key, "raw_text" text, "summary" text, "audio_filename" character varying, "status" character varying DEFAULT 'pending', "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL)[0m
+  [1m[35m (9.4ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" character varying NOT NULL PRIMARY KEY)[0m
+  [1m[36mActiveRecord::SchemaMigration Pluck (10.4ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[35m (1.3ms)[0m  [1m[32mINSERT INTO "schema_migrations" (version) VALUES (20251129030508)[0m
+  [1m[35m (12.2ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" character varying NOT NULL PRIMARY KEY, "value" character varying, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL)[0m
+  [1m[36mActiveRecord::InternalMetadata Load (6.0ms)[0m  [1m[34mSELECT "ar_internal_metadata".* FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = $1 LIMIT $2[0m  [["key", "environment"], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mActiveRecord::InternalMetadata Create (0.7ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ($1, $2, $3, $4) RETURNING "key"[0m  [["key", "environment"], ["value", "test"], ["created_at", "2025-11-29 08:45:49.900761"], ["updated_at", "2025-11-29 08:45:49.900761"]]
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.3ms)[0m  [1m[34mSELECT "ar_internal_metadata".* FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = $1 LIMIT $2[0m  [["key", "environment"], ["LIMIT", 1]]
+  [1m[36mActiveRecord::InternalMetadata Load (0.2ms)[0m  [1m[34mSELECT "ar_internal_metadata".* FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = $1 LIMIT $2[0m  [["key", "schema_sha1"], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mActiveRecord::InternalMetadata Create (0.2ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ($1, $2, $3, $4) RETURNING "key"[0m  [["key", "schema_sha1"], ["value", "a69c466bc09ebc36900ba7e926885e89eaa8dc81"], ["created_at", "2025-11-29 08:45:49.907813"], ["updated_at", "2025-11-29 08:45:49.907813"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mActiveRecord::SchemaMigration Pluck (1.6ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+[dotenv] Saved a snapshot of [32mENV[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN[0m
+Processing by TranscriptionsController#transcribe as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering transcriptions/transcribe.html.erb within layouts/application
+  Template rendering was prevented by rspec-rails. Use `render_views` to verify rendered view contents if necessary.
+  Rendered transcriptions/transcribe.html.erb within layouts/application (Duration: 0.7ms | Allocations: 209)
+  Template rendering was prevented by rspec-rails. Use `render_views` to verify rendered view contents if necessary.
+  Rendered layout layouts/application.html.erb (Duration: 1.0ms | Allocations: 339)
+Completed 200 OK in 277ms (Views: 7.3ms | ActiveRecord: 0.0ms | Allocations: 285008)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTranscription Count (1.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "transcriptions"[0m
+Processing by TranscriptionsController#create as HTML
+  Parameters: {"client_transcript"=>"Hello world"}
+=== Transcription Request ===
+Audio present: false
+Client transcript: Hello world
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mTranscription Create (0.5ms)[0m  [1m[32mINSERT INTO "transcriptions" ("raw_text", "summary", "audio_filename", "status", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6) RETURNING "id"[0m  [["raw_text", nil], ["summary", nil], ["audio_filename", nil], ["status", "processing"], ["created_at", "2025-11-29 08:45:50.428131"], ["updated_at", "2025-11-29 08:45:50.428131"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mTranscription Update (0.4ms)[0m  [1m[33mUPDATE "transcriptions" SET "raw_text" = $1, "updated_at" = $2 WHERE "transcriptions"."id" = $3[0m  [["raw_text", "Hello world"], ["updated_at", "2025-11-29 08:45:50.429406"], ["id", 1]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mTranscription Update (0.1ms)[0m  [1m[33mUPDATE "transcriptions" SET "status" = $1, "updated_at" = $2 WHERE "transcriptions"."id" = $3[0m  [["status", "done"], ["updated_at", "2025-11-29 08:45:50.430293"], ["id", 1]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Final raw_text: Hello world
+Summary generated: Hello world
+Completed 200 OK in 9ms (Views: 0.2ms | ActiveRecord: 4.9ms | Allocations: 6587)
+  [1m[36mTranscription Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "transcriptions"[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTranscription Count (0.4ms)[0m  [1m[34mSELECT COUNT(*) FROM "transcriptions"[0m
+  [1m[36mTRANSACTION (0.5ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN[0m
+Processing by TranscriptionsController#create as HTML
+  Parameters: {"client_transcript"=>"This is a longer text that needs to be summarized for testing purposes"}
+=== Transcription Request ===
+Audio present: false
+Client transcript: This is a longer text that needs to be summarized for testing purposes
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mTranscription Create (0.2ms)[0m  [1m[32mINSERT INTO "transcriptions" ("raw_text", "summary", "audio_filename", "status", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6) RETURNING "id"[0m  [["raw_text", nil], ["summary", nil], ["audio_filename", nil], ["status", "processing"], ["created_at", "2025-11-29 08:45:50.476364"], ["updated_at", "2025-11-29 08:45:50.476364"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mTranscription Update (0.2ms)[0m  [1m[33mUPDATE "transcriptions" SET "raw_text" = $1, "updated_at" = $2 WHERE "transcriptions"."id" = $3[0m  [["raw_text", "This is a longer text that needs to be summarized for testing purposes"], ["updated_at", "2025-11-29 08:45:50.476969"], ["id", 2]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mTranscription Update (0.1ms)[0m  [1m[33mUPDATE "transcriptions" SET "status" = $1, "updated_at" = $2 WHERE "transcriptions"."id" = $3[0m  [["status", "done"], ["updated_at", "2025-11-29 08:45:50.477464"], ["id", 2]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Final raw_text: This is a longer text that needs to be summarized for testing purposes
+Summary generated: This is a summary
+Completed 200 OK in 2ms (Views: 0.1ms | ActiveRecord: 0.7ms | Allocations: 1763)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN[0m
+Processing by TranscriptionsController#create as HTML
+  Parameters: {"client_transcript"=>"Test text"}
+=== Transcription Request ===
+Audio present: false
+Client transcript: Test text
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mTranscription Create (0.2ms)[0m  [1m[32mINSERT INTO "transcriptions" ("raw_text", "summary", "audio_filename", "status", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6) RETURNING "id"[0m  [["raw_text", nil], ["summary", nil], ["audio_filename", nil], ["status", "processing"], ["created_at", "2025-11-29 08:45:50.479967"], ["updated_at", "2025-11-29 08:45:50.479967"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mTranscription Update (0.2ms)[0m  [1m[33mUPDATE "transcriptions" SET "raw_text" = $1, "updated_at" = $2 WHERE "transcriptions"."id" = $3[0m  [["raw_text", "Test text"], ["updated_at", "2025-11-29 08:45:50.480557"], ["id", 3]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mTranscription Update (0.2ms)[0m  [1m[33mUPDATE "transcriptions" SET "status" = $1, "updated_at" = $2 WHERE "transcriptions"."id" = $3[0m  [["status", "done"], ["updated_at", "2025-11-29 08:45:50.481064"], ["id", 3]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Final raw_text: Test text
+Summary error: API Error
+Completed 200 OK in 2ms (Views: 0.1ms | ActiveRecord: 0.9ms | Allocations: 1512)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mTranscription Create (0.2ms)[0m  [1m[32mINSERT INTO "transcriptions" ("raw_text", "summary", "audio_filename", "status", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6) RETURNING "id"[0m  [["raw_text", "Test transcription"], ["summary", nil], ["audio_filename", nil], ["status", "done"], ["created_at", "2025-11-29 08:45:50.491585"], ["updated_at", "2025-11-29 08:45:50.491585"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Processing by TranscriptionsController#summary as HTML
+  Parameters: {"id"=>"4"}
+  [1m[36mTranscription Load (0.1ms)[0m  [1m[34mSELECT "transcriptions".* FROM "transcriptions" WHERE "transcriptions"."id" = $1 LIMIT $2[0m  [["id", 4], ["LIMIT", 1]]
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.2ms | Allocations: 1022)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mTranscription Create (0.1ms)[0m  [1m[32mINSERT INTO "transcriptions" ("raw_text", "summary", "audio_filename", "status", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6) RETURNING "id"[0m  [["raw_text", ""], ["summary", nil], ["audio_filename", nil], ["status", "done"], ["created_at", "2025-11-29 08:45:50.494407"], ["updated_at", "2025-11-29 08:45:50.494407"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Processing by TranscriptionsController#summary as HTML
+  Parameters: {"id"=>"5"}
+  [1m[36mTranscription Load (0.1ms)[0m  [1m[34mSELECT "transcriptions".* FROM "transcriptions" WHERE "transcriptions"."id" = $1 LIMIT $2[0m  [["id", 5], ["LIMIT", 1]]
+Completed 400 Bad Request in 0ms (Views: 0.0ms | ActiveRecord: 0.1ms | Allocations: 276)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK[0m
+[dotenv] Set [36mOPENAI_API_KEY[0m
+[dotenv] Loaded [33m.env[0m
+  [1m[36mActiveRecord::InternalMetadata Pluck (3.0ms)[0m  [1m[34mSELECT "ar_internal_metadata"."value" FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = $1 LIMIT $2[0m  [["key", "schema_sha1"], ["LIMIT", 1]]
+  [1m[36mActiveRecord::SchemaMigration Pluck (0.7ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+[dotenv] Saved a snapshot of [32mENV[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+Processing by TranscriptionsController#transcribe as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering transcriptions/transcribe.html.erb within layouts/application
+  Template rendering was prevented by rspec-rails. Use `render_views` to verify rendered view contents if necessary.
+  Rendered transcriptions/transcribe.html.erb within layouts/application (Duration: 0.6ms | Allocations: 209)
+  Template rendering was prevented by rspec-rails. Use `render_views` to verify rendered view contents if necessary.
+  Rendered layout layouts/application.html.erb (Duration: 0.7ms | Allocations: 339)
+Completed 200 OK in 155ms (Views: 3.4ms | ActiveRecord: 0.0ms | Allocations: 284729)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTranscription Count (1.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "transcriptions"[0m
+Processing by TranscriptionsController#create as HTML
+  Parameters: {"client_transcript"=>"Hello world"}
+=== Transcription Request ===
+Audio present: false
+Client transcript: Hello world
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mTranscription Create (0.5ms)[0m  [1m[32mINSERT INTO "transcriptions" ("raw_text", "summary", "audio_filename", "status", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6) RETURNING "id"[0m  [["raw_text", nil], ["summary", nil], ["audio_filename", nil], ["status", "processing"], ["created_at", "2025-11-29 08:47:25.792355"], ["updated_at", "2025-11-29 08:47:25.792355"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mTranscription Update (0.4ms)[0m  [1m[33mUPDATE "transcriptions" SET "raw_text" = $1, "updated_at" = $2 WHERE "transcriptions"."id" = $3[0m  [["raw_text", "Hello world"], ["updated_at", "2025-11-29 08:47:25.793527"], ["id", 6]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mTranscription Update (0.2ms)[0m  [1m[33mUPDATE "transcriptions" SET "status" = $1, "updated_at" = $2 WHERE "transcriptions"."id" = $3[0m  [["status", "done"], ["updated_at", "2025-11-29 08:47:25.794320"], ["id", 6]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Final raw_text: Hello world
+Summary generated: Hello world
+Completed 200 OK in 9ms (Views: 0.1ms | ActiveRecord: 5.5ms | Allocations: 6586)
+  [1m[36mTranscription Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "transcriptions"[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTranscription Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "transcriptions"[0m
+Processing by TranscriptionsController#create as HTML
+  Parameters: {"audio"=>#<ActionDispatch::Http::UploadedFile:0x000000010fa5af18 @tempfile=#<Tempfile:/var/folders/4t/9cnjssmx4llbljj639wqzh1r0000gn/T/RackMultipart20251129-12878-w0xh7y.webm>, @content_type="audio/webm", @original_filename="test_audio.webm", @headers="content-disposition: form-data; name=\"audio\"; filename=\"test_audio.webm\"\r\ncontent-type: audio/webm\r\ncontent-length: 17\r\n">, "client_transcript"=>"Test transcription"}
+=== Transcription Request ===
+Audio present: true
+Client transcript: Test transcription
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mTranscription Create (0.2ms)[0m  [1m[32mINSERT INTO "transcriptions" ("raw_text", "summary", "audio_filename", "status", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6) RETURNING "id"[0m  [["raw_text", nil], ["summary", nil], ["audio_filename", nil], ["status", "processing"], ["created_at", "2025-11-29 08:47:25.806282"], ["updated_at", "2025-11-29 08:47:25.806282"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mTranscription Update (0.2ms)[0m  [1m[33mUPDATE "transcriptions" SET "audio_filename" = $1, "updated_at" = $2 WHERE "transcriptions"."id" = $3[0m  [["audio_filename", "test_audio.webm"], ["updated_at", "2025-11-29 08:47:25.807200"], ["id", 7]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Using client-side transcript as fallback
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mTranscription Update (0.1ms)[0m  [1m[33mUPDATE "transcriptions" SET "raw_text" = $1, "updated_at" = $2 WHERE "transcriptions"."id" = $3[0m  [["raw_text", "Test transcription"], ["updated_at", "2025-11-29 08:47:25.808107"], ["id", 7]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mTranscription Update (0.1ms)[0m  [1m[33mUPDATE "transcriptions" SET "status" = $1, "updated_at" = $2 WHERE "transcriptions"."id" = $3[0m  [["status", "done"], ["updated_at", "2025-11-29 08:47:25.808488"], ["id", 7]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Final raw_text: Test transcription
+Summary generated: Test transcription
+Completed 200 OK in 3ms (Views: 0.1ms | ActiveRecord: 1.0ms | Allocations: 2143)
+  [1m[36mTranscription Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "transcriptions"[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN[0m
+Processing by TranscriptionsController#create as HTML
+  Parameters: {"client_transcript"=>"This is a longer text that needs to be summarized for testing purposes"}
+=== Transcription Request ===
+Audio present: false
+Client transcript: This is a longer text that needs to be summarized for testing purposes
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mTranscription Create (0.3ms)[0m  [1m[32mINSERT INTO "transcriptions" ("raw_text", "summary", "audio_filename", "status", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6) RETURNING "id"[0m  [["raw_text", nil], ["summary", nil], ["audio_filename", nil], ["status", "processing"], ["created_at", "2025-11-29 08:47:25.811309"], ["updated_at", "2025-11-29 08:47:25.811309"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mTranscription Update (0.1ms)[0m  [1m[33mUPDATE "transcriptions" SET "raw_text" = $1, "updated_at" = $2 WHERE "transcriptions"."id" = $3[0m  [["raw_text", "This is a longer text that needs to be summarized for testing purposes"], ["updated_at", "2025-11-29 08:47:25.812034"], ["id", 8]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mTranscription Update (0.1ms)[0m  [1m[33mUPDATE "transcriptions" SET "status" = $1, "updated_at" = $2 WHERE "transcriptions"."id" = $3[0m  [["status", "done"], ["updated_at", "2025-11-29 08:47:25.812426"], ["id", 8]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Final raw_text: This is a longer text that needs to be summarized for testing purposes
+Summary generated: This is a summary
+Completed 200 OK in 2ms (Views: 0.1ms | ActiveRecord: 0.7ms | Allocations: 1502)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN[0m
+Processing by TranscriptionsController#create as HTML
+  Parameters: {"client_transcript"=>"Test text"}
+=== Transcription Request ===
+Audio present: false
+Client transcript: Test text
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mTranscription Create (0.3ms)[0m  [1m[32mINSERT INTO "transcriptions" ("raw_text", "summary", "audio_filename", "status", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6) RETURNING "id"[0m  [["raw_text", nil], ["summary", nil], ["audio_filename", nil], ["status", "processing"], ["created_at", "2025-11-29 08:47:25.814680"], ["updated_at", "2025-11-29 08:47:25.814680"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mTranscription Update (0.2ms)[0m  [1m[33mUPDATE "transcriptions" SET "raw_text" = $1, "updated_at" = $2 WHERE "transcriptions"."id" = $3[0m  [["raw_text", "Test text"], ["updated_at", "2025-11-29 08:47:25.815390"], ["id", 9]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mTranscription Update (0.2ms)[0m  [1m[33mUPDATE "transcriptions" SET "status" = $1, "updated_at" = $2 WHERE "transcriptions"."id" = $3[0m  [["status", "done"], ["updated_at", "2025-11-29 08:47:25.815949"], ["id", 9]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Final raw_text: Test text
+Summary error: API Error
+Completed 200 OK in 2ms (Views: 0.0ms | ActiveRecord: 1.1ms | Allocations: 1513)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mTranscription Create (0.4ms)[0m  [1m[32mINSERT INTO "transcriptions" ("raw_text", "summary", "audio_filename", "status", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6) RETURNING "id"[0m  [["raw_text", "Test transcription"], ["summary", nil], ["audio_filename", nil], ["status", "done"], ["created_at", "2025-11-29 08:47:25.819340"], ["updated_at", "2025-11-29 08:47:25.819340"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Processing by TranscriptionsController#summary as HTML
+  Parameters: {"id"=>"10"}
+  [1m[36mTranscription Load (0.1ms)[0m  [1m[34mSELECT "transcriptions".* FROM "transcriptions" WHERE "transcriptions"."id" = $1 LIMIT $2[0m  [["id", 10], ["LIMIT", 1]]
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.2ms | Allocations: 1022)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mTranscription Create (0.5ms)[0m  [1m[32mINSERT INTO "transcriptions" ("raw_text", "summary", "audio_filename", "status", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6) RETURNING "id"[0m  [["raw_text", ""], ["summary", nil], ["audio_filename", nil], ["status", "done"], ["created_at", "2025-11-29 08:47:25.822566"], ["updated_at", "2025-11-29 08:47:25.822566"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Processing by TranscriptionsController#summary as HTML
+  Parameters: {"id"=>"11"}
+  [1m[36mTranscription Load (0.2ms)[0m  [1m[34mSELECT "transcriptions".* FROM "transcriptions" WHERE "transcriptions"."id" = $1 LIMIT $2[0m  [["id", 11], ["LIMIT", 1]]
+Completed 400 Bad Request in 0ms (Views: 0.0ms | ActiveRecord: 0.2ms | Allocations: 276)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+Attempting Ollama summarization...
+Ollama Response Code: 200
+Ollama summary successful
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK[0m

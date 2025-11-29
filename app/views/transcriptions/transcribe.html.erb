@@ -1,0 +1,30 @@
+<div class="transcribe-container" data-controller="transcribe">
+
+  <h1>Voice Transcription</h1>
+
+  <button data-action="click->transcribe#start" data-transcribe-target="startBtn">
+    Start Listening
+  </button>
+
+  <button data-action="click->transcribe#stop" data-transcribe-target="stopBtn" disabled>
+    Stop Listening
+  </button>
+
+  <h3>Live Transcript <span class="live-indicator" data-transcribe-target="indicator" style="display:none;"></span></h3>
+  <div class="transcript-box" id="live" data-transcribe-target="live"></div>
+
+  <h3>Final Transcription 
+    <button class="copy-btn" data-action="click->transcribe#copyTranscription" style="display:none;" data-transcribe-target="copyTranscriptionBtn">
+      📋 Copy
+    </button>
+  </h3>
+  <div class="transcript-box" id="final" data-transcribe-target="final"></div>
+
+  <h3>Summary 
+    <button class="copy-btn" data-action="click->transcribe#copySummary" style="display:none;" data-transcribe-target="copySummaryBtn">
+      📋 Copy
+    </button>
+  </h3>
+  <div class="transcript-box" id="summary" data-transcribe-target="summary"></div>
+
+</div>
